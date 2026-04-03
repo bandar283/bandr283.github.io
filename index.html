@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crypto Studio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Crypto Studio</h1>
+      <p>استوديو إنتاج محتوى الكريبتو العربي</p>
+    </header>
+
+    <main class="layout">
+      <section class="card">
+        <h2>1) إعداد مزودات الذكاء الاصطناعي</h2>
+        <div class="providers" id="providers"></div>
+        <div class="actions">
+          <button id="saveProviders">حفظ الإعدادات</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2) جلب الأخبار خلال آخر 24 ساعة</h2>
+        <div class="filters">
+          <label>
+            نطاق زمني
+            <select id="timeWindow">
+              <option value="24">آخر 24 ساعة</option>
+              <option value="12">آخر 12 ساعة</option>
+              <option value="6">آخر 6 ساعات</option>
+            </select>
+          </label>
+          <label>
+            الترتيب
+            <select id="sortBy">
+              <option value="score">حسب الأهمية</option>
+              <option value="freshness">حسب الحداثة</option>
+              <option value="engagement">حسب التفاعل</option>
+            </select>
+          </label>
+          <button id="fetchNews">جلب الأخبار</button>
+        </div>
+        <div id="newsList" class="news-list empty">لا توجد أخبار بعد</div>
+      </section>
+
+      <section class="card">
+        <h2>3) توليد محتوى عربي جاهز للنشر</h2>
+        <div class="generator-grid">
+          <label>الخبر المختار
+            <input id="selectedNews" type="text" readonly placeholder="اختر خبرًا من القائمة" />
+          </label>
+          <label>نوع المخرج
+            <select id="outputType">
+              <option value="بوست">بوست</option>
+              <option value="ثريد">ثريد</option>
+              <option value="تحليل">تحليل</option>
+              <option value="عاجل">عاجل</option>
+              <option value="رأي">رأي</option>
+            </select>
+          </label>
+          <label>الأسلوب
+            <select id="style">
+              <option value="مبسط">مبسط</option>
+              <option value="فيروسي">فيروسي</option>
+              <option value="محلل">محلل</option>
+              <option value="أخباري">أخباري</option>
+            </select>
+          </label>
+          <label>النبرة
+            <select id="tone">
+              <option value="واثق">واثق</option>
+              <option value="محايد">محايد</option>
+              <option value="عاجل">عاجل</option>
+            </select>
+          </label>
+          <label>الطول
+            <select id="length">
+              <option value="قصير">قصير</option>
+              <option value="متوسط">متوسط</option>
+              <option value="طويل">طويل</option>
+              <option value="ممتد">ممتد</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="toggles">
+          <label><input type="checkbox" id="shortenX" /> اختصار لمنشور X</label>
+          <label><input type="checkbox" id="addHook" /> إضافة Hook جذاب</label>
+          <label><input type="checkbox" id="addEmoji" /> إضافة Emoji</label>
+          <label><input type="checkbox" id="addHashtags" /> إضافة Hashtags</label>
+          <label><input type="checkbox" id="addCta" /> إضافة CTA</label>
+        </div>
+
+        <div class="actions">
+          <button id="generateBtn" class="primary">توليد</button>
+          <button id="copyBtn" disabled>نسخ</button>
+        </div>
+
+        <textarea id="outputText" rows="10" readonly placeholder="الناتج النهائي سيظهر هنا..."></textarea>
+      </section>
+    </main>
+
+    <footer>
+      <small>نسخة MVP أولية - واجهة تشغيلية مع منطق ترتيب وتوليد محلي.</small>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
